@@ -1,0 +1,8 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/media/8
+method: PATCH
+body:
+  type: json
+  content: '{ "year": 2025 }'
+order: 5000
