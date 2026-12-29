@@ -82,13 +82,13 @@ Pembatasan akses dilakukan melalui frontend dan backend. Frontend menyesuaikan t
 Creator Studio merupakan halaman khusus untuk mengelola konten FlipPlay.
 
 Fitur yang tersedia:
-- e Menampilkan daftar konten yang dikelola Creator.
+- Menampilkan daftar konten yang dikelola Creator.
 - Form penambahan konten.
 - Form pengubahan konten.
 - Penghapusan konten.
 - Upload gambar cover.
 - Validasi input.
-- Loading statketika proses penyimpanan berlangsung.
+- Loading state ketika proses penyimpanan berlangsung.
 
 ### F. File Upload
 
@@ -145,10 +145,6 @@ flipplay-api/
 ├── bootstrap/
 ├── config/
 ├── database/
-├── docs/
-│   ├── API_ENDPOINTS.md
-│   └── DEPLOYMENT_READINESS.md
-│
 ├── frontend/
 │   ├── index.html
 │   ├── login.html
@@ -170,7 +166,7 @@ flipplay-api/
 ├── storage/
 ├── tests/
 ├── postman/
-│   └── FlipPlay-Modul6.postman_collection.json
+│   └── collections/
 │
 ├── .env.example
 ├── artisan
@@ -274,7 +270,14 @@ Pastikan perangkat sudah memiliki:
 - Browser.
 - Ekstensi Live Server pada VS Code.
 
-Pastikan project backend sudah berada dalam folder `flipplay-api`.
+Clone repository, lalu masuk ke foldernya:
+
+```bash
+git clone https://github.com/Hazelnuts9/flipplay-oop--1-.git flipplay-api
+cd flipplay-api
+```
+
+Buat database MySQL bernama `flipplay_api` sebelum menjalankan migration.
 
 ## 7. Cara Menjalankan Project
 
@@ -370,10 +373,30 @@ Jalankan frontend menggunakan Live Server melalui VS Code. Buka file `frontend/i
 Frontend akan dapat diakses melalui alamat Live Server, misalnya:
 
 ```text
-http://127.0.0.1:5500/flipplay-api/frontend/index.html
+http://127.0.0.1:5500/frontend/index.html
 ```
 
 Pastikan origin Live Server sudah tercantum pada konfigurasi CORS backend.
+
+### Akun Percobaan
+
+| Role | Email | Password |
+|---|---|---|
+| Creator | creator@flipplay.test | password |
+| User | alice@flipplay.test | password |
+| User | budi@flipplay.test | password |
+
+### Cara Menggunakan Fitur
+
+| Fitur | Cara menggunakan |
+|---|---|
+| Katalog | Buka halaman utama, pindah halaman dengan **Sebelumnya** / **Berikutnya** |
+| Pencarian dan filter | Ketik di kolom pencarian atau pilih jenis konten pada dropdown |
+| Register dan login | Daftar lewat halaman register, lalu login dengan email dan password |
+| Koleksi | Setelah login, klik **＋ Koleksi** pada kartu konten lokal |
+| Kelola konten | Login sebagai Creator, buka Creator Studio, lalu tambah, edit, atau hapus konten |
+| Upload cover | Pilih gambar JPG, JPEG, PNG, atau WEBP (maksimal 2 MB) pada form konten |
+| Logout | Klik tombol logout di navigasi |
 
 ## 8. Dokumentasi Endpoint API
 
@@ -403,6 +426,7 @@ Endpoint katalog mendukung parameter pencarian `search` dan filter `type`. Penga
 |---|---|---|
 | GET | `/api/collection` | Menampilkan koleksi |
 | POST | `/api/collection` | Menambahkan koleksi |
+| DELETE | `/api/collection/{id}` | Menghapus dari koleksi |
 
 ### Creator Studio
 
@@ -420,7 +444,7 @@ Authorization: Bearer TOKEN_JWT
 Accept: application/json
 ```
 
-Untuk request upload file, gunakan multipart/form-data melalui FormData. Detail endpoint, role, dan contoh request tersedia pada `docs/API_ENDPOINTS.md`.
+Untuk request upload file, gunakan multipart/form-data melalui FormData.
 
 ## 9. Konfigurasi File Upload
 
@@ -444,19 +468,7 @@ php artisan storage:link
 
 Project menyediakan Postman Collection untuk mempermudah pengujian API.
 
-Lokasi file:
-
-```text
-postman/FlipPlay-Modul6.postman_collection.json
-```
-
-Cara menggunakan:
-
-1. Buka aplikasi Postman.
-2. Pilih **Import**.
-3. Pilih file Postman Collection FlipPlay.
-4. Jalankan request login.
-5. Lanjutkan pengujian katalog, koleksi, dan Creator Studio.
+Collection tersedia di folder `postman/collections/`. Buka folder project sebagai local folder di Postman, jalankan backend, lalu jalankan request secara berurutan.
 
 Postman digunakan untuk menguji response API, autentikasi, dan pembatasan akses backend.
 
@@ -495,7 +507,7 @@ Komponen yang perlu dikonfigurasi sebelum deployment:
 - Konfigurasi logging.
 - URL frontend production.
 
-Panduan kesiapan deployment tersedia di `docs/DEPLOYMENT_READINESS.md`. Deployment ke Railway dan Vercel merupakan tahap terpisah yang membutuhkan konfigurasi environment production.
+Deployment ke Railway dan Vercel merupakan tahap terpisah yang membutuhkan konfigurasi environment production.
 
 ## 13. Pengembang
 
