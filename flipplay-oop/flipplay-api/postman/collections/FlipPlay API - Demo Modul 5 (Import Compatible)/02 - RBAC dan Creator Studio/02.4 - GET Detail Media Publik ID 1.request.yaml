@@ -1,0 +1,7 @@
+$kind: http-request
+description: Contoh ID 1 terlihat di tabel media pada screenshot. Ganti jika ID tersebut tidak ada.
+url: ""
+method: GET
+headers:
+  Accept: application/json
+order: 4000

@@ -1,0 +1,7 @@
+$kind: http-request
+description: Tidak mengirim Authorization. Endpoint dilindungi auth:api; hasil yang diharapkan 401 Unauthorized.
+url: ""
+method: GET
+headers:
+  Accept: application/json
+order: 1000

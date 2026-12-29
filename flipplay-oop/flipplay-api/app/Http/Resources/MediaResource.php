@@ -21,8 +21,17 @@ class MediaResource extends JsonResource
             'summary'    => $this->summary,
             'extra_info' => $this->extra_info,
 
-            // Hanya muncul kalau relasi sudah di-load / dihitung
-            'users'       => UserResource::collection($this->whenLoaded('users')),
+            // File upload: path di storage + URL publik (lewat symlink public/storage)
+            'thumbnail_path' => $this->thumbnail_path,
+            'thumbnail_url'  => $this->thumbnail_path
+                ? asset('storage/'.$this->thumbnail_path)
+                : null,
+
+            // Hanya muncul kalau relasi sudah di-load. Email sengaja tidak ditampilkan.
+            'users' => $this->whenLoaded('users', fn () => $this->users->map(fn ($user) => [
+                'id'   => $user->id,
+                'name' => $user->name,
+            ])),
             'users_count' => $this->whenCounted('users'),
 
             // Hanya muncul saat media diambil lewat koleksi pengguna (data dari tabel pivot)

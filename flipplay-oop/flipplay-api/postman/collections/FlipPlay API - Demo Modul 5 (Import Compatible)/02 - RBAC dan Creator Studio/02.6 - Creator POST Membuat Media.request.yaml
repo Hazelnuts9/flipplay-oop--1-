@@ -1,0 +1,23 @@
+$kind: http-request
+description: Body contoh memakai kolom media yang terlihat. Setelah berhasil, salin id dari response ke Collection Variables > media_id.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{creator_token}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type": "anime",
+      "title": "Postman Demo Creator Studio",
+      "year": 2026,
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "creator": "FlipPlay Demo Studio",
+      "total": 12
+    }
+order: 6000

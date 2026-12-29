@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+
+  <title>Creator Studio — FlipPlay</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="config.js"></script>
+
+  <script type="module" src="js/creator.js"></script>
+  <script type="module" src="js/ui.js"></script>
+</head>
+
+<body>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">F</span>
+
+      <span>
+        flip<span class="brand-accent">play</span>
+        <small>THE VIBE GRID</small>
+      </span>
+    </a>
+
+    <nav class="main-nav">
+
+      <a class="nav-link" href="index.html">
+        Discover
+      </a>
+
+      <a class="nav-link active" href="creator.html">
+        Creator Studio
+      </a>
+
+    </nav>
+
+    <div class="nav-actions">
+
+      <span class="nav-user">
+        Creator:
+        <strong data-user-name>Akun saya</strong>
+      </span>
+
+      <button class="button button-quiet button-small"
+              data-logout
+              type="button">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <main class="studio-main">
+
+    <section class="studio-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          CREATOR SPACE / CONTROL ROOM
+        </span>
+
+        <h1>
+          Creator Studio<span>.</span>
+        </h1>
+
+        <p id="creator-welcome" class="muted-text">
+          Memeriksa hak akses akun...
+        </p>
+
+      </div>
+
+      <a class="button button-quiet" href="index.html">
+        ← Lihat katalog
+      </a>
+
+    </section>
+
+    <!-- FORM TAMBAH DAN EDIT -->
+    <section id="media-editor" class="editor-panel">
+
+      <div class="panel-heading">
+
+        <div>
+
+          <span class="eyebrow">
+            PUBLISH SOMETHING GOOD
+          </span>
+
+          <h2 id="form-heading">
+            Tambah konten baru
+          </h2>
+
+        </div>
+
+        <span class="panel-index">
+          01 / EDITOR
+        </span>
+
+      </div>
+
+      <form id="media-form" novalidate>
+
+        <div class="form-grid">
+
+          <div class="field">
+
+            <label for="type">Jenis konten</label>
+
+            <select id="type" name="type" required>
+              <option value="anime">Anime</option>
+              <option value="drama">Drama</option>
+              <option value="manga">Manga</option>
+              <option value="light_novel">Light Novel</option>
+            </select>
+
+            <small data-error-for="type" class="field-error"></small>
+
+          </div>
+
+          <div class="field">
+
+            <label for="title">Judul</label>
+
+            <input
+              id="title"
+              name="title"
+              type="text"
+              maxlength="255"
+              placeholder="Contoh: Frieren"
+              required
+            >
+
+            <small data-error-for="title" class="field-error"></small>
+
+          </div>
+
+          <div class="field">
+
+            <label for="year">Tahun rilis</label>
+
+            <input
+              id="year"
+              name="year"
+              type="number"
+              min="1900"
+              max="2100"
+              placeholder="2024"
+              required
+            >
+
+            <small data-error-for="year" class="field-error"></small>
+
+          </div>
+
+          <div class="field">
+
+            <label for="genres">Genre</label>
+
+            <input
+              id="genres"
+              name="genres"
+              type="text"
+              placeholder="Fantasy, Adventure"
+              required
+            >
+
+            <small class="field-hint">
+              Pisahkan setiap genre dengan koma.
+            </small>
+
+            <small data-error-for="genres" class="field-error"></small>
+
+          </div>
+
+          <div class="field">
+
+            <label for="creator">
+              Studio / negara / penulis
+            </label>
+
+            <input
+              id="creator"
+              name="creator"
+              type="text"
+              placeholder="Madhouse"
+              required
+            >
+
+            <small data-error-for="creator" class="field-error"></small>
+
+          </div>
+
+          <div class="field">
+
+            <label for="total">
+              Jumlah episode / jilid
+            </label>
+
+            <input
+              id="total"
+              name="total"
+              type="number"
+              min="1"
+              max="10000"
+              placeholder="12"
+              required
+            >
+
+            <small data-error-for="total" class="field-error"></small>
+
+          </div>
+
+          <div class="field field-wide">
+
+            <label for="thumbnail">
+              Cover / thumbnail
+            </label>
+
+            <input
+              id="thumbnail"
+              name="thumbnail"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            >
+
+            <small class="field-hint">
+              Format JPG, PNG, atau WEBP. Maksimal 2 MB.
+            </small>
+
+            <small
+              data-error-for="thumbnail"
+              class="field-error">
+            </small>
+
+          </div>
+
+        </div>
+
+        <p data-form-error class="form-error" aria-live="polite"></p>
+
+        <div class="form-actions">
+
+          <button class="button button-primary" type="submit">
+            Terbitkan Konten
+          </button>
+
+          <button id="cancel-edit"
+                  class="button button-quiet hidden"
+                  type="button">
+            Batal edit
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+    <!-- DAFTAR KONTEN CREATOR -->
+    <section class="studio-list-section">
+
+      <div class="panel-heading">
+
+        <div>
+          <span class="eyebrow">YOUR CONTRIBUTIONS</span>
+          <h2>Konten yang kamu kelola</h2>
+        </div>
+
+        <span id="creator-status" class="muted-text"></span>
+
+      </div>
+
+      <div id="creator-media-list" class="creator-media-list">
+
+        <div class="loading-line">
+          Menyiapkan Creator Studio...
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+
+    <a class="brand brand-footer" href="index.html">
+      <span class="brand-mark">F</span>
+      <span>flip<span class="brand-accent">play</span></span>
+    </a>
+
+    <span>© 2026 FlipPlay · Creator Studio</span>
+
+    <span>Share what you love.</span>
+
+  </footer>
+
+</body>
+</html>

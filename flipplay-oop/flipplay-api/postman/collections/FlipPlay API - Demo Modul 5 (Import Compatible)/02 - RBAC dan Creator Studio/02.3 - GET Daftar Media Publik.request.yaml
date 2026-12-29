@@ -1,0 +1,7 @@
+$kind: http-request
+description: "Public endpoint. Opsional query: ?search=frieren&type=anime&with_users=1."
+url: ""
+method: GET
+headers:
+  Accept: application/json
+order: 3000

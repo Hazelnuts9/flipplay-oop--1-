@@ -1,0 +1,15 @@
+$kind: http-request
+description: Kredensial sesuai CreatorSeeder yang kamu kirim. Salin response token ke Collection Variables > creator_token.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "creator@flipplay.test",
+      "password": "password"
+    }
+order: 1000

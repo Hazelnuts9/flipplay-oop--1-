@@ -1,0 +1,21 @@
+$kind: http-request
+description: Request tanpa JWT ke route Creator Studio. Hasil yang diharapkan 401.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type": "anime",
+      "title": "Uji Tanpa Token",
+      "year": 2026,
+      "genres": [
+        "Action"
+      ],
+      "creator": "FlipPlay Demo",
+      "total": 12
+    }
+order: 2000

@@ -1,0 +1,23 @@
+$kind: http-request
+description: Update metadata. Field harus sesuai rules pada StoreMediaRequest.
+url: ""
+method: PATCH
+headers:
+  Accept: application/json
+  Authorization: Bearer {{creator_token}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type": "anime",
+      "title": "Postman Demo Creator Studio - Updated",
+      "year": 2026,
+      "genres": [
+        "Action",
+        "Adventure"
+      ],
+      "creator": "FlipPlay Demo Studio",
+      "total": 13
+    }
+order: 8000

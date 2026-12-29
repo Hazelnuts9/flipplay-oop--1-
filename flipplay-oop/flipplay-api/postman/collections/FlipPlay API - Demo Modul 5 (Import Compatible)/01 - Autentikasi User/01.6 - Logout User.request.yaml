@@ -1,0 +1,8 @@
+$kind: http-request
+description: Sebelum Send, salin user_token ke logged_out_user_token.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{user_token}}
+order: 6000

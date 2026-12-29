@@ -1,0 +1,15 @@
+# Use this workspace to collaborate
+workspace:
+  id: 046f9f14-de14-4bf3-80b0-204f8c487dcc
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../postman/collections/FlipPlay API - Demo Modul 5 (Import Compatible): ca96d6a0-3641-4086-8df7-be688db2b0ac
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

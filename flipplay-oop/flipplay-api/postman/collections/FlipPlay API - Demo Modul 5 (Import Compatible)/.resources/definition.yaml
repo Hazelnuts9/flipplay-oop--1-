@@ -1,0 +1,8 @@
+$kind: collection
+description: "Postman Collection v2.1 untuk FlipPlay sesuai routes/api.php, AuthController, MediaController, dan CreatorSeeder yang diberikan. Base URL http://127.0.0.1:8000. Creator login: creator@flipplay.test / password. URL Creator Studio: /api/creator/media. Field file upload: thumbnail. Kolom penyimpanan database: thumbnail_path. Token dimasukkan manual ke Collection Variables."
+variables:
+  user_token: ""
+  logged_out_user_token: ""
+  creator_token: ""
+  logged_out_creator_token: ""
+  media_id: ""

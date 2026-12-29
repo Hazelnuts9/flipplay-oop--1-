@@ -1,0 +1,7 @@
+$kind: http-request
+url: ""
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{logged_out_creator_token}}
+order: 2000

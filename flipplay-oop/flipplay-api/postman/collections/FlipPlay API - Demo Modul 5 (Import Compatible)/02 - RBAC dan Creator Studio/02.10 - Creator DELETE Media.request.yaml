@@ -1,0 +1,7 @@
+$kind: http-request
+url: ""
+method: DELETE
+headers:
+  Accept: application/json
+  Authorization: Bearer {{creator_token}}
+order: 10000

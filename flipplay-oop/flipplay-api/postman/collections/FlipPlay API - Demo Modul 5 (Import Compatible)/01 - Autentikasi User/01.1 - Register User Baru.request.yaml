@@ -1,0 +1,17 @@
+$kind: http-request
+description: Jika email sudah pernah terdaftar, ubah email. Jangan kirim properti role; register selalu membuat role user.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Postman Demo User",
+      "email": "postman.user01@flipplay.test",
+      "password": "Password123!",
+      "password_confirmation": "Password123!"
+    }
+order: 1000

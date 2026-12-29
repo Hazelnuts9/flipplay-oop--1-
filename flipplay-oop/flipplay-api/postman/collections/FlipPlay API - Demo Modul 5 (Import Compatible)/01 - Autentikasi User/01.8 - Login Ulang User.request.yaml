@@ -1,0 +1,15 @@
+$kind: http-request
+description: Login ulang untuk memperoleh JWT aktif. Salin token response ke user_token.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "postman.user01@flipplay.test",
+      "password": "Password123!"
+    }
+order: 8000

@@ -1,0 +1,7 @@
+$kind: http-request
+url: ""
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{user_token}}
+order: 4000

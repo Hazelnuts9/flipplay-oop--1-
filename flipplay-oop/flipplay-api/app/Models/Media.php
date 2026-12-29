@@ -15,7 +15,7 @@ class Media extends Model
     // Dituliskan eksplisit supaya nama tabel pasti "media"
     protected $table = 'media';
 
-    protected $fillable = ['type', 'title', 'year', 'genres', 'creator', 'total'];
+    protected $fillable = ['type', 'title', 'year', 'genres', 'creator', 'total', 'thumbnail_path'];
 
     protected function casts(): array
     {

@@ -1,0 +1,8 @@
+$kind: http-request
+description: Route GET /api/collection membutuhkan auth:api. Response mengikuti CollectionController.
+url: ""
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{user_token}}
+order: 5000

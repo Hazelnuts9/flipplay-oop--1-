@@ -1,0 +1,15 @@
+$kind: http-request
+description: Salin nilai token dari response ke Collection Variables > user_token.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "postman.user01@flipplay.test",
+      "password": "Password123!"
+    }
+order: 3000

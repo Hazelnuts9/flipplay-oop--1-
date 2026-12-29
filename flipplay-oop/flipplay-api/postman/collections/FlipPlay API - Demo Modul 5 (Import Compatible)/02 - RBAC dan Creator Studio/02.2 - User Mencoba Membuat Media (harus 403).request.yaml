@@ -1,0 +1,23 @@
+$kind: http-request
+description: User sudah login tetapi bukan creator. Hasil yang diharapkan 403 Forbidden.
+url: ""
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{user_token}}
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "type": "anime",
+      "title": "Konten Uji User Ditolak",
+      "year": 2026,
+      "genres": [
+        "Action",
+        "Fantasy"
+      ],
+      "creator": "FlipPlay Demo Studio",
+      "total": 12
+    }
+order: 2000

@@ -8,9 +8,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Urutan penting: Media dulu, baru User (koleksi butuh media)
         $this->call([
             MediaSeeder::class,
             UserSeeder::class,
+            CreatorSeeder::class,
         ]);
     }
 }

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+
+  <title>Daftar — FlipPlay</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="config.js"></script>
+
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/ui.js"></script>
+</head>
+
+<body class="auth-page">
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="site-header">
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">F</span>
+
+      <span>
+        flip<span class="brand-accent">play</span>
+        <small>THE VIBE GRID</small>
+      </span>
+    </a>
+
+    <a class="nav-link" href="index.html">
+      ← Kembali ke katalog
+    </a>
+
+  </header>
+
+  <main class="auth-layout">
+
+    <section class="auth-aside">
+
+      <span class="eyebrow">JOIN THE GRID</span>
+
+      <h1>
+        Every story<br>
+        has a place<span>.</span>
+      </h1>
+
+      <p>
+        Buat akun FlipPlay dan mulai membangun daftar tontonan
+        serta bacaan favoritmu.
+      </p>
+
+      <div class="auth-decoration">
+        ✦<span>F</span>
+      </div>
+
+    </section>
+
+    <section class="auth-card">
+
+      <span class="eyebrow">CREATE ACCOUNT</span>
+
+      <h2>Buat akun baru</h2>
+
+      <p class="muted-text">
+        Pendaftaran publik otomatis membuat akun dengan role
+        <strong>user</strong>.
+      </p>
+
+      <form id="register-form" novalidate>
+
+        <div class="field">
+
+          <label for="name">Nama</label>
+
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Nama lengkap"
+            required
+          >
+
+          <small data-error-for="name" class="field-error"></small>
+
+        </div>
+
+        <div class="field">
+
+          <label for="email">Email</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="nama@email.com"
+            required
+          >
+
+          <small data-error-for="email" class="field-error"></small>
+
+        </div>
+
+        <div class="field">
+
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            placeholder="Minimal 8 karakter"
+            required
+          >
+
+          <small data-error-for="password" class="field-error"></small>
+
+        </div>
+
+        <div class="field">
+
+          <label for="password_confirmation">
+            Konfirmasi password
+          </label>
+
+          <input
+            id="password_confirmation"
+            name="password_confirmation"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Ulangi password"
+            required
+          >
+
+          <small
+            data-error-for="password_confirmation"
+            class="field-error">
+          </small>
+
+        </div>
+
+        <p data-form-error class="form-error" aria-live="polite"></p>
+
+        <button class="button button-primary button-full"
+                type="submit">
+          Buat akun
+          <span aria-hidden="true">→</span>
+        </button>
+
+      </form>
+
+      <p class="auth-switch">
+        Sudah punya akun?
+        <a href="login.html">Login</a>
+      </p>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+$kind: http-request
+url: ""
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{logged_out_user_token}}
+order: 7000
